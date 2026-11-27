@@ -108,7 +108,8 @@ def cmd_status(args: argparse.Namespace) -> None:
     print("🐝 BEEHIIV PLATFORM, MCP & LIVE API v2 STATUS REPORT")
     print("=" * 68)
     
-    api_key_masked = f"{cfg['api_key'][:6]}...{cfg['api_key'][-4:]}" if len(cfg['api_key']) > 10 else ("Configured" if cfg['api_key'] else "❌ Missing")
+    # Show only the last 4 characters: enough to tell keys apart, not enough to reuse.
+    api_key_masked = f"…{cfg['api_key'][-4:]}" if len(cfg['api_key']) > 10 else ("Configured" if cfg['api_key'] else "❌ Missing")
     pub_id = cfg.get("publication_id") or "❌ Missing"
     
     print(f"API Key:             {api_key_masked}")
@@ -265,7 +266,9 @@ def cmd_mcp(args: argparse.Namespace) -> None:
             "beehiiv": {
                 "url": "https://mcp.beehiiv.com",
                 "headers": {
-                    "Authorization": f"Bearer {cfg.get('api_key')}"
+                    # Placeholder on purpose: printing the real key puts it in terminal
+                    # scrollback and shell logs. Paste your key from BEEHIIV_API_KEY.
+                    "Authorization": "Bearer <YOUR_BEEHIIV_API_KEY>"
                 }
             }
         }
